@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Attendance</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+}
+.box{
+    width:320px;
+    background:white;
+    padding:20px;
+    margin:100px auto;
+    border-radius:10px;
+}
+input,button{
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+button{
+    background:blue;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="login">
+    <h2>Student Login</h2>
+    <input type="text" id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="box" id="attendance" style="display:none;">
+    <h2>Attendance Percentage</h2>
+    <input type="number" id="total" placeholder="Total Classes">
+    <input type="number" id="present" placeholder="Classes Attended">
+    <button onclick="calculate()">Calculate</button>
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function login(){
+    var u = document.getElementById("user").value.trim();
+    var p = document.getElementById("pass").value.trim();
+
+    if(u === "admin" && p === "1234"){
+        alert("Login Success!");
+        document.getElementById("login").style.display="none";
+        document.getElementById("attendance").style.display="block";
+    }else{
+        alert("Invalid Login");
+    }
+}
+
+function calculate(){
+    var total = document.getElementById("total").value;
+    var present = document.getElementById("present").value;
+
+    if(total=="" || present==""){
+        alert("Enter all values");
+        return;
+    }
+
+    var per = (present/total)*100;
+    document.getElementById("result").innerHTML =
+        "Attendance Percentage: " + per.toFixed(2) + "%";
+}
+</script>
+
+</body>
+</html>
